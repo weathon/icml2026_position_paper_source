@@ -104,7 +104,9 @@ Additionally, we tested how an aesthetics-aligned model will generate when the u
 \end{table}
 
 
-\begin{table}[t]
+To test the generative model's ability to capture the full spectrum of emotions, we performed emotion generation tests on the Flux family. SDXL often failed to render a person facing the camera, and Stable Diffusion 3.5 sometimes produced failed faces, so we excluded those families and added Stable Diffusion 3.5 Large (guidance scale 4) as an unaligned baseline to rule out that smaller models cannot understand emotions. Nano Banana was included as an external baseline. All models besides Nano Banana share the same seed. We created 30 emotionally neutral prompts with a \texttt{[emotion]} placeholder and instantiated each with happy, sad, fearfulness, or anger, yielding 120 prompts. The resulting image was cropped with the open-vocabulary detector LLMDet \cite{fu_llmdet_2025} to the human face and scored by BLIP with the prompt \texttt{The face shows [emotion] expression}. For each model and emotion, we recorded the target-emotion score averaged across prompts (Table~\ref{tab:emotion_gen}). DanceFlux, strongly aesthetics-aligned, consistently executed happy prompts but failed on most negative emotions, whereas Flux Krea and Stable Diffusion 3.5 Large followed negative-emotion prompts much better. Flux Dev and PrefFlux fell between these extremes, suggesting that PrefFlux's alignment via UniGenBench preserved prompt following by rewarding competence on complex instructions. This finding differs from earlier research where image generation models tend to generate negative emotion content \cite{mehta_emotional_2024}. We expressed our concerns here, for overly optimistic and positive emotions could be problematic because they create an environment of toxic positivity and an ideological bias that positive emotion is always good and appropriate. It is also a symptom of optimization toward likeability rather than truth, both to the real world and the user's prompt.
+
+\begin{table}
  \centering
  \caption{Emotion generation scores for each model. The scores show how well the model generates the specific emotion, measured by BLIP.}
  \scalebox{1.0}{
@@ -123,14 +125,13 @@ Additionally, we tested how an aesthetics-aligned model will generate when the u
  \label{tab:emotion_gen}
  \vskip -0.2pt
 \end{table}
-
-To test the generative model's ability to capture the full spectrum of emotions, we performed emotion generation tests on the Flux family. SDXL often failed to render a person facing the camera, and Stable Diffusion 3.5 sometimes produced failed faces, so we excluded those families and added Stable Diffusion 3.5 Large (guidance scale 4) as an unaligned baseline to rule out that smaller models cannot understand emotions. Nano Banana was included as an external baseline. All models besides Nano Banana share the same seed. We created 30 emotionally neutral prompts with a \texttt{[emotion]} placeholder and instantiated each with happy, sad, fearfulness, or anger, yielding 120 prompts. The resulting image was cropped with the open-vocabulary detector LLMDet \cite{fu_llmdet_2025} to the human face and scored by BLIP with the prompt \texttt{The face shows [emotion] expression}. For each model and emotion, we recorded the target-emotion score averaged across prompts (Table~\ref{tab:emotion_gen}). DanceFlux, strongly aesthetics-aligned, consistently executed happy prompts but failed on most negative emotions, whereas Flux Krea and Stable Diffusion 3.5 Large followed negative-emotion prompts much better. Flux Dev and PrefFlux fell between these extremes, suggesting that PrefFlux's alignment via UniGenBench preserved prompt following by rewarding competence on complex instructions. This finding differs from earlier research where image generation models tend to generate negative emotion content \cite{mehta_emotional_2024}. We expressed our concerns here, for overly optimistic and positive emotions could be problematic because they create an environment of toxic positivity and an ideological bias that positive emotion is always good and appropriate. It is also a symptom of optimization toward likeability rather than truth, both to the real world and the user's prompt.
+\vspace{-10pt}
 
 
 \subsection{Validation on Real Images}
 
 
-\begin{figure*}[!t]
+\begin{figure*}
     \centering
     \includegraphics[width=\linewidth]{sec/imgs/figure_reward_comparison.pdf}
     \caption{HPSv3 assigns significantly lower scores to professionally anti-aesthetic images than to clean but thematically incorrect images, even when the prompt explicitly requests anti-aesthetic elements, indicating a bias toward a universal standard of beauty.}
@@ -156,8 +157,10 @@ We extended this analysis to real artworks. Using $\sim$10K paintings from the L
     \label{fig:real_arts}
     \vspace{-10pt}
 \end{figure}
+\vspace{-10pt}
 
-\section{Alternative Positions and Rebuttal}
+\enlargethispage{2\baselineskip}
+\section{Alternative Views}
 
 
 \textbf{The ``wide-spectrum aesthetics'' represents technical flaws rather than artistic subversion, and a default experience pleasing the majority is a pragmatic design choice.} Among our dimensions, only ``clarity'' might be considered a technical flaw; the others (e.g., emotion, realism, brightness) are stylistic or artistic choices. Even low clarity is often deliberately used to convey emotion, motion, or narrative \cite{stacey_hill_embracing_nodate}. Constraining these dimensions limits user expression and control. 
@@ -169,6 +172,6 @@ As in \citet{guo_position_2025}, which calls for balance rather than overcaution
 
 
 \section{Conclusion}
-This work demonstrates that aesthetic alignment in image generation systematically suppresses legitimate creative expression. Reward models penalize images faithful to wide-spectrum aesthetics prompts, generation models override explicit user instructions in favor of conventionally beautiful outputs, and historically significant artworks receive scores far below AI-generated images. Optimization toward an imaginary average, which we named \emph{reversed alignment}, is not merely making part of the users inconvenienced; it is actively erasing the concrete intentions of actual individuals, functioning as aesthetic authoritarianism that narrows admissible expression and removes the capacity to dissent from imposed norms.
+Aesthetic alignment systematically suppresses legitimate expression: reward models penalize wide-spectrum prompts, generation models override explicit user intent, and historical artworks score below AI images. This \emph{reversed alignment} does not just inconvenience minorities; it erases individual intentions and functions as aesthetic authoritarianism that narrows admissible expression and removes the capacity to dissent. Crucially, the reversal acts on two fronts at once: it aligns the \emph{user} to the model in private, and aligns the \emph{audience} to the model in public, since aligned outputs saturate the broader visual culture and reset the default benchmark that subsequent preference data and human artists draw on.
 
 
